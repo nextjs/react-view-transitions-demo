@@ -145,6 +145,9 @@
 
 ::view-transition-group(.morph) {
   animation-duration: var(--duration-move);
+  /* The snapshot is outside the grid link, so clip it to the moving frame. */
+  overflow: clip;
+  border-radius: var(--radius-lg);
 }
 
 /* Animate the full photo through the changing crop instead of crossfading
@@ -159,7 +162,6 @@
   animation: none;
   height: 100%;
   object-fit: cover;
-  border-radius: var(--radius-lg);
 }
 
 /* Keep the page interactive while transitions run: the ::view-transition
