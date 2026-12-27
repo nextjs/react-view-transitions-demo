@@ -18,7 +18,7 @@ export function Header() {
           <Link href="/" transitionTypes={["nav-back"]} className="px-3 py-1.5 text-sm text-white/60 hover:text-white transition-colors">
             Gallery
           </Link>
-          <Link href="/collection/mia-kern" className="px-3 py-1.5 text-sm text-white/60 hover:text-white transition-colors">
+          <Link href="/collection/mia-kern" prefetch={true} className="px-3 py-1.5 text-sm text-white/60 hover:text-white transition-colors">
             Photographers
           </Link>
           <Link href="/about" className="px-3 py-1.5 text-sm text-white/60 hover:text-white transition-colors">

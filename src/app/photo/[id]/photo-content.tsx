@@ -67,6 +67,7 @@ export async function PhotoContent({
             <div className="pt-1">
               <Link
                 href={`/collection/${photo.collection}`}
+                prefetch={true}
                 transitionTypes={["nav-forward"]}
               >
                 <Badge variant="outline" className="font-mono text-xs">
