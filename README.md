@@ -28,6 +28,14 @@ The [`main`](https://github.com/nextjs/react-view-transitions-demo/tree/main) br
 
 ## Try It
 
+### Morph a thumbnail into a full-size photo
+
+In the production demo, let the gallery prefetch, then open a photo you haven't visited. The JPEGs are local, but `PhotoContent` waits for the URL's photo ID inside Suspense. Each thumbnail uses [`prefetch={true}`](https://nextjs.org/docs/app/api-reference/components/link#prefetch) so the detail page can render the matching image as soon as you click.
+
+To compare, remove `prefetch={true}` from `PhotoGrid` and try a fresh URL in a production build. If the shared App Shell shows the skeleton first, the photo animates in instead of morphing from the thumbnail.
+
+### Add transitions with an agent
+
 Install the skill and prompt your agent against the `plain` branch:
 
 ```bash

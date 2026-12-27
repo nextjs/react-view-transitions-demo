@@ -16,6 +16,7 @@ export function PhotoGrid({ photos, q }: { photos: Photo[]; q?: string }) {
           <ViewTransition key={photo.id}>
             <Link
               href={`/photo/${photo.id}`}
+              prefetch={true}
               transitionTypes={["nav-forward"]}
               className="group relative block overflow-hidden rounded-lg aspect-[4/3]"
             >
