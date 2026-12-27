@@ -31,7 +31,6 @@ export async function PhotoContent({
 
         <ViewTransition name={`photo-${photo.id}`} share="morph" default="none">
           <div
-            data-photo-detail
             className="relative mx-auto max-h-[45vh] md:max-h-[55vh] lg:max-h-[60vh] max-w-full overflow-hidden rounded-lg"
             style={{ aspectRatio: `${photo.w}/${photo.h}` }}
           >

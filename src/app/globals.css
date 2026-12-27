@@ -150,16 +150,8 @@
   border-radius: var(--radius-lg);
 }
 
-/* Animate the full photo through the changing crop instead of crossfading
-   it with the already cropped thumbnail. The DOM shows the destination. */
-:root:has([data-photo-detail])::view-transition-old(.morph),
-:root:not(:has([data-photo-detail]))::view-transition-new(.morph) {
-  display: none;
-}
-
 ::view-transition-old(.morph),
 ::view-transition-new(.morph) {
-  animation: none;
   height: 100%;
   object-fit: cover;
 }
