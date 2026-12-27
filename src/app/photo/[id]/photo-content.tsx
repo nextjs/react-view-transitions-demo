@@ -40,9 +40,8 @@ export async function PhotoContent({
               alt={`${photo.title} — ${photo.location}`}
               fill
               className="object-contain"
-              priority
-              sizes="(max-width: 1024px) 100vw, 80vw"
-              placeholder="blur"
+              unoptimized
+              preload
             />
           </div>
         </ViewTransition>

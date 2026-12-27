@@ -1,6 +1,12 @@
 import { Suspense, ViewTransition } from "react";
 import Link from "next/link";
+import { getPhotos } from "@/data/queries/photos";
 import { PhotoContent, PhotoContentSkeleton } from "./photo-content";
+
+export async function generateStaticParams() {
+  const photos = await getPhotos();
+  return photos.map((photo) => ({ id: photo.id }));
+}
 
 export default function PhotoPage({
   params,

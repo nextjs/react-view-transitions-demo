@@ -27,8 +27,8 @@ export async function CollectionGrid({ slug }: { slug: string }) {
                   src={getPhotoImage(photo.seed)}
                   alt={`${photo.title} — ${photo.location}`}
                   className="w-full h-full object-cover block rounded-lg"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  priority={i < 3}
+                  unoptimized
+                  preload={i < 3}
                   placeholder="blur"
                 />
               </ViewTransition>

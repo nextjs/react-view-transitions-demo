@@ -30,8 +30,8 @@ export function PhotoGrid({ photos, q }: { photos: Photo[]; q?: string }) {
                   src={getPhotoImage(photo.seed)}
                   alt={`${photo.title} — ${photo.location}`}
                   className="w-full h-full object-cover block rounded-lg"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  priority={index < 3}
+                  unoptimized
+                  preload={index < 3}
                   placeholder="blur"
                 />
               </ViewTransition>
