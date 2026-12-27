@@ -43,6 +43,7 @@ export default function PhotoNavigationArrow({ photo, mode }: Props) {
     return (
       <Link
         href={`/photo/${photo.id}`}
+        prefetch={true}
         transitionTypes={transitionTypes[mode]}
         className="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-black/50 text-white/60 hover:text-white hover:border-white/30 transition-colors"
       >

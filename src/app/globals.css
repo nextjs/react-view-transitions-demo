@@ -145,12 +145,15 @@
 
 ::view-transition-group(.morph) {
   animation-duration: var(--duration-move);
+  /* The snapshot is outside the grid link, so clip it to the moving frame. */
+  overflow: clip;
+  border-radius: var(--radius-lg);
 }
-::view-transition-image-pair(.morph) {
-  animation-name: via-blur;
-}
-@keyframes via-blur {
-  30% { filter: blur(3px); }
+
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Keep the page interactive while transitions run: the ::view-transition
@@ -201,6 +204,7 @@
     @apply bg-background text-foreground;
   }
   html {
+    scrollbar-gutter: stable;
     @apply font-sans;
   }
 

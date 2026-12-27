@@ -2,7 +2,7 @@ import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Photo } from "@/lib/photos";
-import { getPhotoImage } from "@/lib/images";
+import { getPhotoImage, photoSizes } from "@/lib/images";
 
 export function PhotoGrid({ photos, q }: { photos: Photo[]; q?: string }) {
   return (
@@ -16,6 +16,7 @@ export function PhotoGrid({ photos, q }: { photos: Photo[]; q?: string }) {
           <ViewTransition key={photo.id}>
             <Link
               href={`/photo/${photo.id}`}
+              prefetch={true}
               transitionTypes={["nav-forward"]}
               className="group relative block overflow-hidden rounded-lg aspect-[4/3]"
             >
@@ -29,8 +30,8 @@ export function PhotoGrid({ photos, q }: { photos: Photo[]; q?: string }) {
                   src={getPhotoImage(photo.seed)}
                   alt={`${photo.title} — ${photo.location}`}
                   className="w-full h-full object-cover block rounded-lg"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  priority={index < 3}
+                  sizes={photoSizes}
+                  preload={index < 3}
                   placeholder="blur"
                 />
               </ViewTransition>

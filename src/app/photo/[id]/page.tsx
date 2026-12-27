@@ -8,13 +8,11 @@ export async function generateStaticParams() {
   return photos.map((photo) => ({ id: photo.id }));
 }
 
-export default async function PhotoPage({
+export default function PhotoPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const { id } = await params;
-
   return (
     <ViewTransition
       enter={{
@@ -32,6 +30,7 @@ export default async function PhotoPage({
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-4 sm:py-10">
         <Link
           href="/"
+          prefetch={true}
           transitionTypes={["nav-back"]}
           className="inline-flex items-center gap-1.5 font-mono text-xs text-white/40 hover:text-white transition-colors mb-4 sm:mb-8"
           style={{ viewTransitionName: "gallery-back-link" }}
@@ -47,7 +46,7 @@ export default async function PhotoPage({
           }
         >
           <ViewTransition enter="slide-up" default="none">
-            <PhotoContent id={id} />
+            <PhotoContent params={params} />
           </ViewTransition>
         </Suspense>
       </div>

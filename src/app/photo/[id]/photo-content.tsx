@@ -1,12 +1,17 @@
 import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { getPhotoImage } from "@/lib/images";
+import { getPhotoImage, photoSizes } from "@/lib/images";
 import { getPhoto, getPhotos } from "@/data/queries/photos";
 import { Badge } from "@/components/ui/badge";
 import PhotoNavigationArrow from "./photo-navigation-arrow";
 
-export async function PhotoContent({ id }: { id: string }) {
+export async function PhotoContent({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
   const [photo, allPhotos] = await Promise.all([getPhoto(id), getPhotos()]);
 
   const currentIndex = allPhotos.findIndex((p) => p.id === id);
@@ -35,9 +40,8 @@ export async function PhotoContent({ id }: { id: string }) {
               alt={`${photo.title} — ${photo.location}`}
               fill
               className="object-contain"
-              priority
-              sizes="(max-width: 1024px) 100vw, 80vw"
-              placeholder="blur"
+              sizes={photoSizes}
+              preload
             />
           </div>
         </ViewTransition>
@@ -63,6 +67,7 @@ export async function PhotoContent({ id }: { id: string }) {
             <div className="pt-1">
               <Link
                 href={`/collection/${photo.collection}`}
+                prefetch={true}
                 transitionTypes={["nav-forward"]}
               >
                 <Badge variant="outline" className="font-mono text-xs">
