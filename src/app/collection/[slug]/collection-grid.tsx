@@ -1,7 +1,7 @@
 import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { getPhotoImage } from "@/lib/images";
+import { getPhotoImage, photoSizes } from "@/lib/images";
 import { getCollection } from "@/data/queries/photos";
 
 export async function CollectionGrid({ slug }: { slug: string }) {
@@ -27,7 +27,7 @@ export async function CollectionGrid({ slug }: { slug: string }) {
                   src={getPhotoImage(photo.seed)}
                   alt={`${photo.title} — ${photo.location}`}
                   className="w-full h-full object-cover block rounded-lg"
-                  unoptimized
+                  sizes={photoSizes}
                   preload={i < 3}
                   placeholder="blur"
                 />

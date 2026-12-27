@@ -27,6 +27,10 @@ const images: Record<string, StaticImageData> = {
   tokyo,
 };
 
+// Use the detail view's size in both views so the browser can reuse the
+// optimized image when a thumbnail expands.
+export const photoSizes = "(max-width: 1024px) 100vw, 1024px";
+
 export function getPhotoImage(seed: string): StaticImageData {
   return images[seed];
 }

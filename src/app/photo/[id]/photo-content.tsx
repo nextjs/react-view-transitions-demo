@@ -1,7 +1,7 @@
 import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { getPhotoImage } from "@/lib/images";
+import { getPhotoImage, photoSizes } from "@/lib/images";
 import { getPhoto, getPhotos } from "@/data/queries/photos";
 import { Badge } from "@/components/ui/badge";
 import PhotoNavigationArrow from "./photo-navigation-arrow";
@@ -31,6 +31,7 @@ export async function PhotoContent({
 
         <ViewTransition name={`photo-${photo.id}`} share="morph" default="none">
           <div
+            data-photo-detail
             className="relative mx-auto max-h-[45vh] md:max-h-[55vh] lg:max-h-[60vh] max-w-full overflow-hidden rounded-lg"
             style={{ aspectRatio: `${photo.w}/${photo.h}` }}
           >
@@ -40,7 +41,7 @@ export async function PhotoContent({
               alt={`${photo.title} — ${photo.location}`}
               fill
               className="object-contain"
-              unoptimized
+              sizes={photoSizes}
               preload
             />
           </div>

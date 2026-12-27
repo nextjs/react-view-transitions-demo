@@ -2,7 +2,7 @@ import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Photo } from "@/lib/photos";
-import { getPhotoImage } from "@/lib/images";
+import { getPhotoImage, photoSizes } from "@/lib/images";
 
 export function PhotoGrid({ photos, q }: { photos: Photo[]; q?: string }) {
   return (
@@ -30,7 +30,7 @@ export function PhotoGrid({ photos, q }: { photos: Photo[]; q?: string }) {
                   src={getPhotoImage(photo.seed)}
                   alt={`${photo.title} — ${photo.location}`}
                   className="w-full h-full object-cover block rounded-lg"
-                  unoptimized
+                  sizes={photoSizes}
                   preload={index < 3}
                   placeholder="blur"
                 />
