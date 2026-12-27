@@ -45,9 +45,11 @@ export default function PhotoPage({
             </ViewTransition>
           }
         >
-          <ViewTransition enter="slide-up" default="none">
-            <PhotoContent params={params} />
-          </ViewTransition>
+          {params.then(({ id }) => (
+            <ViewTransition enter="slide-up" default="none">
+              <PhotoContent id={id} />
+            </ViewTransition>
+          ))}
         </Suspense>
       </div>
     </ViewTransition>

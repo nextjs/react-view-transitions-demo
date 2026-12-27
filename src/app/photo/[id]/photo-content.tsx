@@ -6,12 +6,7 @@ import { getPhoto, getPhotos } from "@/data/queries/photos";
 import { Badge } from "@/components/ui/badge";
 import PhotoNavigationArrow from "./photo-navigation-arrow";
 
-export async function PhotoContent({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
+export async function PhotoContent({ id }: { id: string }) {
   const [photo, allPhotos] = await Promise.all([getPhoto(id), getPhotos()]);
 
   const currentIndex = allPhotos.findIndex((p) => p.id === id);
